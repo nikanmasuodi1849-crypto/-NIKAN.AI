@@ -1,1 +1,125 @@
 
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIKAN AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#08111f;
+ color:white;
+ font-family:Tahoma,Arial,sans-serif;
+ height:100vh;
+ display:flex;
+ justify-content:center;
+}
+.app{
+ width:100%;
+ max-width:600px;
+ height:100vh;
+ display:flex;
+ flex-direction:column;
+ background:#101c2d;
+}
+header{
+ padding:22px;
+ text-align:center;
+ background:#14243a;
+ border-bottom:1px solid #263c58;
+}
+header h1{margin:0;color:#45d5ff}
+header p{margin:8px 0 0;color:#a8bed2;font-size:13px}
+#chat{
+ flex:1;
+ overflow-y:auto;
+ padding:18px;
+}
+.msg{
+ padding:13px 15px;
+ margin:12px 0;
+ border-radius:15px;
+ max-width:85%;
+ line-height:1.9;
+ overflow-wrap:anywhere;
+}
+.bot{background:#20334c;margin-left:auto}
+.user{background:#075b83;margin-right:auto}
+footer{
+ display:flex;
+ gap:8px;
+ padding:12px;
+ background:#14243a;
+}
+input{
+ flex:1;
+ min-width:0;
+ padding:14px;
+ border:0;
+ border-radius:12px;
+ outline:none;
+ background:#263c58;
+ color:white;
+ font-size:15px;
+}
+button{
+ border:0;
+ border-radius:12px;
+ padding:12px 16px;
+ background:#14b8e6;
+ color:#061321;
+ font-weight:bold;
+ cursor:pointer;
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<h1>✦ NIKAN AI</h1>
+<p>دستیار شخصی هوشمند تو</p>
+</header>
+
+<div id="chat">
+<div class="msg bot">
+سلام! من NIKAN AI هستم.<br>
+هنوز در حال یادگیری و ساخته‌شدنم. چه کاری داری؟
+</div>
+</div>
+
+<footer>
+<input id="message" placeholder="پیامت را بنویس..." />
+<button onclick="sendMessage()">ارسال</button>
+</footer>
+</div>
+
+<script>
+function sendMessage(){
+ const input=document.getElementById("message");
+ const chat=document.getElementById("chat");
+ const value=input.value.trim();
+
+ if(!value)return;
+
+ const user=document.createElement("div");
+ user.className="msg user";
+ user.textContent=value;
+ chat.appendChild(user);
+
+ const bot=document.createElement("div");
+ bot.className="msg bot";
+ bot.textContent="پیامت را دریافت کردم! در مرحله بعد هوش مصنوعی واقعی را به من وصل می‌کنیم.";
+ chat.appendChild(bot);
+
+ input.value="";
+ chat.scrollTop=chat.scrollHeight;
+}
+document.getElementById("message").addEventListener("keydown",function(e){
+ if(e.key==="Enter")sendMessage();
+});
+</script>
+</body>
+</html>
